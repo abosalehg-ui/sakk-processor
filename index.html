@@ -138,6 +138,10 @@
             gap: 10px;
         }
 
+        .checkbox-wrapper + .checkbox-wrapper {
+            margin-top: 12px;
+        }
+
         .checkbox-wrapper input[type="checkbox"] {
             width: 20px;
             height: 20px;
@@ -433,7 +437,7 @@
     <div class="container">
         <div class="header">
             <h1>معالج الصكوك القضائية</h1>
-            <p>أداة احترافية لمعالجة وتنسيق نصوص الضبوط القضائية - نسخة 5.6</p>
+            <p>أداة احترافية لمعالجة وتنسيق نصوص الضبوط القضائية - نسخة 5.7</p>
         </div>
 
         <div class="content">
@@ -454,6 +458,10 @@
                 <div class="checkbox-wrapper">
                     <input type="checkbox" id="enableCorrection" checked>
                     <label for="enableCorrection">تفعيل التشكيل التلقائي والتصحيح</label>
+                </div>
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="removeEmptyLines" checked>
+                    <label for="removeEmptyLines">حذف الأسطر الفارغة</label>
                 </div>
             </div>
 
@@ -877,10 +885,12 @@
                 text = text.replace(/ :/g, ':');
                 colonsCount = (beforeColons.match(/ :/g) || []).length;
 
-                // 3. حذف الأسطر الفارغة
-                const beforeEmptyLines = text;
-                text = text.replace(/\n\s*\n/g, '\n');
-                emptyLinesCount = (beforeEmptyLines.match(/\n\s*\n/g) || []).length;
+                // 3. حذف الأسطر الفارغة (إذا كان مفعّلاً)
+                if (document.getElementById('removeEmptyLines').checked) {
+                    const beforeEmptyLines = text;
+                    text = text.replace(/\n\s*\n/g, '\n');
+                    emptyLinesCount = (beforeEmptyLines.match(/\n\s*\n/g) || []).length;
+                }
 
                 // 4. دمج الجلسات
 
